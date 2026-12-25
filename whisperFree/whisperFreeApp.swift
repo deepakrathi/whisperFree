@@ -10,6 +10,7 @@ import SwiftUI
 
 @main
 struct whisperFreeApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var dictation = DictationController.shared
 
     init() {

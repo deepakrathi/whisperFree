@@ -26,6 +26,9 @@ final class DictationController {
         didSet { UserDefaults.standard.set(hasCompletedFnKeySetup, forKey: Self.fnSetupKey) }
     }
 
+    /// What the last "Jarvis, …" command did, shown in the window and menu.
+    private(set) var lastCommandMessage: String?
+
     /// True when everything needed for hold-to-record is in place.
     var isReady: Bool {
         microphone.isGranted && fnKey.isListening && hasCompletedFnKeySetup
@@ -47,6 +50,23 @@ final class DictationController {
         }
     }
 
+    /// If the text starts with "Jarvis", runs it as a command and never
+    /// pastes it. Otherwise pastes it as normal dictation.
+    private func handle(_ text: String) async {
+        switch CommandParser.parse(text) {
+        case .notACommand:
+            TextInserter.paste(text)
+        case .command(let command):
+            let message = await CommandRunner.run(command)
+            print("🤖", message)
+            lastCommandMessage = message
+        case .notUnderstood(let what):
+            print("🤖 Didn't understand:", what)
+            lastCommandMessage = "Didn't understand: \(what)"
+            NSSound.beep()
+        }
+    }
+
     private func fnKeyChanged(_ pressed: Bool) {
         if pressed {
             guard isReady else { return }
@@ -57,9 +77,8 @@ final class DictationController {
             Task {
                 let text = await Transcriber.shared.transcribe(url)
                 print("📝", text ?? "(could not transcribe)")
-                if let text, TextInserter.isSpeech(text) {
-                    TextInserter.paste(text)
-                }
+                guard let text, TextInserter.isSpeech(text) else { return }
+                await handle(text)
             }
         }
     }

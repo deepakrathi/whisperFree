@@ -17,9 +17,25 @@ actor Transcriber {
     /// Pointer to the loaded whisper model, or nil until first use.
     private var ctx: OpaquePointer?
 
+    /// Set once the app is quitting, so nothing loads the model again.
+    private var isShutDown = false
+
+    /// Unloads the model. Call this before the app quits: whisper.cpp's GPU
+    /// (Metal) code aborts the app on exit if a model is still loaded.
+    /// Because this is an actor, it waits for any running transcription to
+    /// finish first.
+    func shutdown() {
+        isShutDown = true
+        if let ctx {
+            whisper_free(ctx)
+            self.ctx = nil
+        }
+    }
+
     /// Loads the bundled model the first time, then reuses it.
     private func loadModel() -> OpaquePointer? {
         if let ctx { return ctx }
+        guard !isShutDown else { return nil }
         guard let path = Bundle.main.path(forResource: "ggml-base.en", ofType: "bin") else {
             print("❌ ggml-base.en.bin is not in the app bundle")
             return nil
