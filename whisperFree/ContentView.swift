@@ -70,8 +70,14 @@ struct ContentView: View {
                     .foregroundStyle(.red)
                     .font(.headline)
             } else {
-                Text("Hold fn to record")
+                Text("Hold fn to record. Start with \"Jarvis\" for a command.")
                     .font(.headline)
+            }
+
+            if let message = dictation.lastCommandMessage {
+                Label(message, systemImage: "sparkles")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
             }
 
             if let error = dictation.recorder.lastError {

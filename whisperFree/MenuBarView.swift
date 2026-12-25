@@ -15,6 +15,9 @@ struct MenuBarView: View {
             Label("Recording…", systemImage: "record.circle.fill")
         } else if dictation.isReady {
             Label("Hold fn to record", systemImage: "checkmark.circle")
+            if let message = dictation.lastCommandMessage {
+                Text("Jarvis: \(message)")
+            }
         } else {
             // Setup isn't finished (microphone or fn key), so route the user
             // to the setup screens in the main window.
