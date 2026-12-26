@@ -11,7 +11,6 @@
 
 <p align="center">
   <a href="https://github.com/deepakrathi/whisperFree/releases/latest"><b>Download</b></a> ·
-  <a href="#build-it-yourself">Build it yourself</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
@@ -61,30 +60,6 @@ Anything that doesn't start with "Jarvis" is typed as normal.
 - Voice commands that open a website or search Google use your browser, like clicking a link would.
 - **Recordings are kept.** Each one is saved in `~/whisperFree/Recordings` and is never deleted automatically. Delete them whenever you like.
 
-## Build it yourself
-
-You need a Mac and Xcode. The project was last saved with Xcode 27.3, and older versions may not open it.
-
-1. Get the code:
-
-   ```bash
-   git clone https://github.com/deepakrathi/whisperFree.git
-   cd whisperFree
-   ```
-
-2. Download the speech model (about 148 MB). It's too big to keep in the repo, and dictation won't work without it:
-
-   ```bash
-   curl -L -o whisperFree/ggml-base.en.bin \
-     https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin
-   ```
-
-3. Open `whisperFree.xcodeproj` in Xcode.
-4. Select the **whisperFree** target, open **Signing & Capabilities**, and choose your own team.
-5. Press **⌘R** to run.
-
-The app targets macOS 14.6 or later.
-
 ## Contributing
 
 Everyone is welcome to use whisperFree, change it, and build on it. Bug reports, ideas and pull requests all help, including small ones.
@@ -97,7 +72,7 @@ Some ideas to start with:
 - Let people pick a key other than fn
 - Add tests for the voice command parser
 
-[CONTRIBUTING.md](CONTRIBUTING.md) explains how the code is organised and how to send a pull request.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to run the app from the code and send a pull request.
 
 ## License
 

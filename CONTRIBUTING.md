@@ -13,7 +13,7 @@ Thanks for wanting to help. You don't need to ask before fixing a bug or a typo.
    git checkout -b my-change
    ```
 
-3. Follow [Build it yourself](README.md#build-it-yourself) to download the speech model and run the app.
+3. Follow [Run the app from the code](#run-the-app-from-the-code) to download the speech model and run the app.
 4. Make your change and test it by dictating into another app.
 5. Commit and push:
 
@@ -26,6 +26,23 @@ Thanks for wanting to help. You don't need to ask before fixing a bug or a typo.
 6. Open your fork on GitHub and click **Compare & pull request**. Send it to the `main` branch.
 
 I review every pull request myself and may suggest changes before merging.
+
+## Run the app from the code
+
+You need a Mac and Xcode. The project was last saved with Xcode 27.3, and older versions may not open it.
+
+1. In your copy of the project, download the speech model (about 148 MB). It's too big to keep in the repo, and dictation won't work without it:
+
+   ```bash
+   curl -L -o whisperFree/ggml-base.en.bin \
+     https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin
+   ```
+
+2. Open `whisperFree.xcodeproj` in Xcode.
+3. Select the **whisperFree** target, open **Signing & Capabilities**, and choose your own team.
+4. Press **⌘R** to run.
+
+The app targets macOS 14.6 or later.
 
 ## What makes a pull request easy to merge
 
