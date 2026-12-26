@@ -25,6 +25,8 @@ It currently understands English only.
 
 ## Install
 
+You need macOS 14.6 or later.
+
 1. Download the DMG from the [latest release](https://github.com/deepakrathi/whisperFree/releases/latest).
 2. Open it and drag **whisperFree** to **Applications**.
 3. Open the app. macOS will block it the first time, because Apple hasn't notarized it.
@@ -40,8 +42,6 @@ It currently understands English only.
 If holding fn opens the emoji picker or Apple's own dictation, go to **System Settings > Keyboard** and set the 🌐 key to **Do Nothing**.
 
 ## Voice commands
-
-> These are in the code but not in the 1.0 download. They'll be in the next release.
 
 Hold fn and start with "Jarvis":
 
